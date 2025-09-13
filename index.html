@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday!</title>
+  <link rel="stylesheet" href="HappyBirthday.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="title">🎉 Happy Birthday! 🎂</h1>
+
+    <div class="envelope-wrapper">
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="body"></div>
+    <div class="button-text">Click to Open Envelope</div>
+  </div>
+</div>
+
+
+    <div class="choice-buttons hidden" id="choiceButtons">
+      <button id="openBtn">Open</button>
+      <button id="declineBtn">Decline</button>
+    </div>
+
+    <div class="card hidden" id="card">
+      <img id="cardImage" src="" alt="Card Image" />
+      <p id="cardMessage"></p>
+    </div>
+  </div>
+
+  <footer>❤️</footer>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const choiceButtons = document.getElementById('choiceButtons');
+    const card = document.getElementById('card');
+    const cardImage = document.getElementById('cardImage');
+    const cardMessage = document.getElementById('cardMessage');
+
+    const openBtn = document.getElementById('openBtn');
+    const declineBtn = document.getElementById('declineBtn');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.add('opened');
+      choiceButtons.classList.remove('hidden');
+    });
+
+    openBtn.addEventListener('click', () => {
+      cardImage.src = 'KYOT.jpg';
+      cardMessage.textContent = 'Absolutely! Here’s a clean 5-sentence birthday message for a boy Happy Birthday, champ! I hope your day is filled with tons of fun and laughter. May you get everything you wished for and more. Keep being brave, kind, and full of energy. Have an amazing year ahead full of awesome adventures!Would you like it more funny or sentimental?HAHAHAHAHAHA charot, Happy Birthday, Dad! Tanggap mo na 3rd tatay kita eh. Huwag mo baya i-judge message ko ta di man ako magaling dito ha. Thank you sa walang sawang pagbasa ng mga walang kwentang chismis ko, pero aminin dami mo nalalaman dahil saakin no HAHAHAHAHA LOL pero ayun hehe thank you kasi andyan ka if need ko ng kausap, appreciated ko masyadooo.Never mo pina-feel saakin na ako yung may problema, na ako yung mali kahit minsan ako naman talaga. Ayaw ko mangako kasi baka hindi ko matupad eh, pero bibigay ko best ko. Di man pwedeng ikaw lang dibaaaa. Wala na ako masabi, hindi ako magaling sa ganto eh, and ni-rush ko lang to ngayon. Time check 12:39 AM na jusko birthday mo na di ko pa rin taposssssss huhu grrrr. HAPPY BIRTHDY ULIT! Yung gift mo basta yun na baga hehehehehe'
+      card.classList.remove('hidden');
+      choiceButtons.classList.add('hidden');
+    });
+
+    declineBtn.addEventListener('click', () => {
+      cardImage.src = 'SADCAT.jpg';
+      cardMessage.textContent = 'Aww... maybe next time 😿';
+      card.classList.remove('hidden');
+      choiceButtons.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>

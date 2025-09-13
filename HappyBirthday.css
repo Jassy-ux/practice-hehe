@@ -1,0 +1,225 @@
+/* Reset & Layout */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #e05ca7ef, #9227d4);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Title */
+.title {
+  color: #fff;
+  text-shadow: 2px 2px #d100c7;
+  margin-bottom: 30px;
+  font-size: 32px;
+  text-align: center;
+}
+
+/* Envelope Wrapper - NEW */
+.envelope-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 220px); /* Leaves room for title, buttons, footer */
+  width: 100%;
+  max-width: 320px;  /* Optional: limit width for large screens */
+  margin: 0 auto;
+}
+
+/* Envelope */
+.envelope {
+  position: relative;
+  width: 250px;
+  height: 150px;
+  background: #fff;
+  border: 2px solid #c700d1;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.5s ease;
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+.envelope .flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 150px;
+  background: #d100bc;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  z-index: 2;
+  transition: transform 1s ease;
+}
+
+.envelope .body {
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  border-radius: 8px;
+}
+
+.envelope .button-text {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+  color: #000000;
+  pointer-events: none;
+  z-index: 3;
+  font-size: 16px;
+}
+
+/* When envelope is opened */
+.opened .flap {
+  transform: rotateX(-180deg);
+}
+
+/* Buttons */
+.choice-buttons {
+  margin-top: 20px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.choice-buttons button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #f85daa;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.choice-buttons button:hover {
+  background-color: #f85daa;
+}
+
+/* Card */
+.card {
+  margin-top: 30px;
+  text-align: center;
+  animation: fadeIn 1s ease forwards;
+}
+
+.card img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+
+.card p {
+  margin-top: 15px;
+  font-size: 18px;
+  color: #333;
+  padding: 0 10px;
+}
+
+/* Hidden */
+.hidden {
+  display: none;
+}
+
+/* Footer */
+footer {
+  margin-top: 40px;
+  font-size: 0.9em;
+  color: #fff;
+  text-shadow: 1px 1px #000;
+  text-align: center;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🔧 Mobile Styles - For screens 480px or smaller */
+@media (max-width: 480px) {
+
+  body {
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .envelope-wrapper {
+    height: calc(100vh - 240px);
+    max-width: 100%;
+  }
+
+  .envelope {
+    width: 90%;
+    max-width: 280px;
+    height: 120px;
+  }
+
+  .envelope .flap {
+    width: 100%;
+    height: 120px;
+  }
+
+  .envelope .button-text {
+    font-size: 14px;
+  }
+
+  .choice-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .choice-buttons button {
+    width: 90%;
+    font-size: 15px;
+    padding: 10px;
+  }
+
+  .card {
+    margin-top: 20px;
+    width: 100%;
+  }
+
+  .card img {
+    width: 90%;
+    max-width: 300px;
+  }
+
+  .card p {
+    font-size: 16px;
+    padding: 0 10px;
+  }
+
+  footer {
+    font-size: 0.8em;
+    margin-top: 30px;
+  }
+}
